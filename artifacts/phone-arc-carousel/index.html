@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Phone arc carousel</title>
+<meta name="claude:search" content="An iPhone mockup carousel showing nine cut-out insect specimens (butterflies, moths, beetles, a leaf insect) on coloured backdrops. Swipe, drag, scroll or use arrow keys to bring a card into the phone while neighbours tilt, blur and fade along an arc. A What is this? button explains how to use it, and a customize panel swaps images, captions, colours, phone finish, spacing and arrows. Also called a coverflow, device frame gallery or app screenshot slider.">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=DM+Serif+Display&family=Figtree:wght@400;500;600&family=Libre+Caslon+Display&family=Space+Grotesk:wght@500&display=swap">
+<style>
+/* One palette in both themes: the stage colours belong to the gallery and are set in the panel. */
+:root{color-scheme:dark;--stage:#14211d;--ink:#f6efe0;--panel:#1b1c1a;--line:#3b3d39;--soft:#b9b8ae;--accent:#f0c869}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--stage);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr)}
+#stage{position:relative;height:100%;overflow:hidden;background:var(--stage);isolation:isolate}
+#glow{position:absolute;inset:0;background:radial-gradient(ellipse 62% 52% at 50% 46%,var(--glow),transparent);opacity:var(--glowA)}
+#cards{position:absolute;inset:0;perspective:1400px;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.card{position:absolute;left:50%;top:var(--cy);width:var(--cw);height:var(--ch);margin:calc(var(--ch)/-2) 0 0 calc(var(--cw)/-2);border-radius:var(--cr);overflow:hidden;will-change:transform}
+/* a face is drawn the same way on a side card and inside the phone; cqw keeps it in proportion */
+.face{position:absolute;inset:0;container-type:size;color:var(--cap)}
+.face img{position:absolute;left:4cqw;top:16cqh;width:92cqw;height:51cqh;object-fit:contain;-webkit-user-drag:none;user-select:none}
+.face.full img{left:0;top:0;width:100cqw;height:100cqh}
+.face .txt{position:absolute;left:8cqw;right:8cqw;bottom:7.5cqh}
+.face hr{border:0;height:1px;background:currentColor;opacity:.32;margin:0 0 3.4cqw}
+.face small{display:block;font-size:max(11px,4.2cqw);line-height:1.3;opacity:.86}
+.face b{display:block;font:400 var(--cs)/1.02 var(--cf);letter-spacing:-.015em;margin-top:1.2cqw;text-wrap:balance;overflow-wrap:break-word}
+#phone{position:absolute;left:50%;top:var(--cy);width:var(--fw);height:var(--fh);transform:translate(-50%,-50%);border-radius:calc(var(--pr) + var(--bz));background:var(--metal);box-shadow:0 40px 80px -20px #000a,0 10px 30px #0006}
+#phone::before{content:"";position:absolute;inset:calc(var(--bz)*.28);border-radius:calc(var(--pr) + var(--bz)*.72);background:#07080a}
+#screen{position:absolute;inset:var(--bz);border-radius:var(--pr);overflow:hidden;background:#000}
+.scr{position:absolute;inset:0;will-change:transform}
+.scr .face{inset:0}
+.scr .face .txt{bottom:10cqh}
+#head{position:absolute;left:8%;right:8%;top:11.8%;display:flex;align-items:center;gap:.7em;color:var(--cap);font-weight:500;font-size:max(12px,calc(var(--fw)*.042))}
+#head::before{content:"";width:1.5em;height:1px;background:currentColor;flex:none}
+.nodiv hr,.nodiv #head::before{display:none}
+#island{position:absolute;left:50%;top:2%;width:27%;height:3.7%;transform:translateX(-50%);border-radius:99px;background:#050506}
+#island::after{content:"";position:absolute;right:8%;top:28%;height:44%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 40%,#33407a,#0a0c18 70%)}
+#home{position:absolute;left:34%;right:34%;bottom:1.5%;height:max(3px,.45%);border-radius:9px;background:var(--cap);opacity:.9}
+.key{position:absolute;width:calc(var(--bz)*.42);background:var(--metal);border-radius:2px}
+#scroll{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;touch-action:pan-x pinch-zoom;overscroll-behavior-x:contain}
+#scroll::-webkit-scrollbar{display:none}
+#scroll.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+#scroll:focus-visible{outline-offset:-4px}
+#track{position:relative;height:100%;display:flex}
+#track i{flex:none;scroll-snap-align:center}
+#link{position:sticky;flex:none;left:calc(50% - var(--fw)/2);width:var(--fw);height:var(--fh);top:0;margin-top:calc(var(--cy) - var(--fh)/2);margin-right:calc(var(--fw)*-1);border-radius:calc(var(--pr) + var(--bz));-webkit-user-drag:none;z-index:1}
+#nav{position:absolute;left:16px;right:16px;bottom:max(14px,env(safe-area-inset-bottom,0px));display:grid;justify-items:center;gap:2px;pointer-events:none;text-align:center}
+#row{display:flex;align-items:center;justify-content:center;gap:18px;min-height:46px}
+#row button{pointer-events:auto;width:46px;height:46px;display:grid;place-items:center;border-radius:var(--ar);border:1px solid var(--ai);background:transparent;color:var(--ai);transition:background .2s,color .2s,border-color .2s}
+#row button:active{transform:scale(.94)}
+@media(hover:hover){#row button:hover{background:var(--ahb);color:var(--ahi);border-color:var(--ahb)}}
+#row svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#count{min-width:3.4em;font-variant-numeric:tabular-nums;font-size:15px}
+#hint{font-size:14px;opacity:.8;transition:opacity .6s}
+#open{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:14px;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid #ffffff38;background:#0007;color:#fff;font-weight:500;z-index:3}
+.open #open,.open #what{display:none}
+#what{position:absolute;left:max(14px,env(safe-area-inset-left,0px));top:14px;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid #ffffff38;background:#0007;color:#fff;font-weight:500;z-index:3}
+</style>
+<div id="app">
+<main id="stage">
+  <h1 class="vh">Phone arc carousel</h1>
+  <div id="glow"></div>
+  <div id="cards" aria-hidden="true"></div>
+  <div id="phone">
+    <span class="key" style="right:100%;top:17%;height:3.2%"></span><span class="key" style="right:100%;top:26%;height:6.2%"></span><span class="key" style="right:100%;top:34%;height:6.2%"></span><span class="key" style="left:100%;top:30%;height:10%"></span>
+    <div id="screen"><div id="scrs" aria-hidden="true"></div><div id="head"></div><div id="home"></div><div id="island"></div></div>
+  </div>
+  <div id="scroll" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Gallery. Use the left and right arrow keys."><div id="track"></div></div>
+  <div id="nav"><div id="row"><button id="prev" aria-label="Previous screen"></button><span id="count"></span><button id="next" aria-label="Next screen"></button></div><div id="hint">Swipe or drag</div></div>
+  <p id="live" class="vh" aria-live="polite"></p>
+  <button id="what" aria-haspopup="dialog">What is this?</button>
+  <button id="open" aria-expanded="false" aria-controls="panel">Customize</button>
+</main>
+
+<style>
+#panel{display:none;width:372px;height:100%;background:var(--panel);border-left:1px solid var(--line);flex-direction:column}
+.open #panel{display:flex}
+#panel header{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 12px 20px;border-bottom:1px solid var(--line)}
+#panel h2{font-size:18px;font-weight:600;margin:0}
+.b{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#282a27;font-weight:500}
+.b:hover{border-color:var(--soft)}
+#body{overflow-y:auto;flex:1;padding:4px 20px 28px;overscroll-behavior:contain}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:8px;height:8px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:4px}
+details[open]>summary::after{transform:rotate(-135deg)}
+.g{display:grid;gap:14px;padding:2px 0 20px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;font-size:15px}
+.f output{color:var(--soft);font-variant-numeric:tabular-nums}
+.f input[type=range]{grid-column:1/-1;width:100%;height:28px;margin:0;accent-color:var(--accent)}
+.f input[type=text],.f input[type=url],.f select{grid-column:1/-1;width:100%;min-height:44px;padding:0 12px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:#111210}
+.f input[type=color]{width:64px;height:44px;padding:4px;border-radius:10px;border:1px solid var(--line);background:#111210}
+.f input[type=checkbox]{width:24px;height:24px;margin:10px 0;accent-color:var(--accent)}
+#thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#thumbs button{aspect-ratio:.72;border:2px solid transparent;border-radius:10px;padding:3px;overflow:hidden}
+#thumbs button[aria-current=true]{border-color:var(--accent)}
+#thumbs img{width:100%;height:100%;object-fit:contain;display:block}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.w{grid-column:1/-1}
+#drop{border:1.5px dashed var(--soft);background:transparent;min-height:64px}
+#drop.on{background:#f0c86926}
+#msg{font-size:14px;color:var(--accent);margin:0;min-height:1.4em}
+#credits{margin:0;padding:0;list-style:none;font-size:14px;color:var(--soft);display:grid;gap:9px}
+#credits a{color:var(--ink)}
+@media(max-width:860px){
+ #app.open{grid-template-columns:minmax(0,1fr);grid-template-rows:46% 54%}
+ #panel{width:auto;border-left:0;border-top:1px solid var(--line);min-height:0}
+}
+</style>
+<aside id="panel" aria-label="Customize">
+  <header><h2>Customize</h2><button class="b" id="close">Done</button></header>
+  <div id="body">
+    <details open><summary>Screens</summary><div class="g">
+      <div id="thumbs"></div>
+      <button class="b" id="drop">Replace this image, or drop files here</button>
+      <input type="file" id="file" accept="image/*" class="vh" tabindex="-1" aria-label="Replace image">
+      <input type="file" id="files" accept="image/*" multiple class="vh" tabindex="-1" aria-label="Add images">
+      <div id="gSlide" class="g" style="padding:0"></div>
+      <div class="btns"><button class="b" id="left">Move left</button><button class="b" id="right">Move right</button><button class="b" id="add">Add images</button><button class="b" id="del">Remove</button></div>
+      <p id="msg" role="status"></p></div></details>
+    <details><summary>Look</summary><div class="g"><div class="btns" id="presets"></div></div></details>
+    <details><summary>Phone</summary><div class="g" id="gPhone"></div></details>
+    <details><summary>Neighbouring cards</summary><div class="g" id="gCards"></div></details>
+    <details><summary>Text and dividers</summary><div class="g" id="gText"></div></details>
+    <details><summary>Stage</summary><div class="g" id="gStage"></div></details>
+    <details><summary>Navigation</summary><div class="g" id="gNav"></div></details>
+    <details><summary>Image credits</summary><div class="g"><ul id="credits"></ul></div></details>
+    <div class="btns" style="padding-top:20px"><button class="b" id="copy">Copy settings</button><button class="b" id="reset">Start over</button></div>
+  </div>
+</aside>
+</div>
+
+<style>
+#about{width:min(560px,calc(100vw - 32px));max-height:min(720px,calc(100% - 32px));padding:0;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+#about::backdrop{background:#000a}
+#about>div{padding:26px 26px 24px}
+#about h2{font:400 34px/1.08 'Libre Caslon Display',Georgia,serif;margin:0 0 12px}
+#about h3{font-size:17px;font-weight:600;margin:22px 0 6px}
+#about p{margin:0 0 10px}
+#about ul{margin:0;padding-left:1.2em;display:grid;gap:7px}
+#about .b{width:100%;margin-top:24px}
+</style>
+<dialog id="about" aria-labelledby="aboutT"><div>
+  <h2 id="aboutT" tabindex="-1" autofocus style="outline:0">A gallery that slides through a phone</h2>
+  <p>Phone arc carousel shows app screenshots, photographs or illustrations one at a time inside an iPhone mockup. The cards on either side tilt, blur and fade, so you can see what comes next. It opens with nine insects from museum collections.</p>
+  <h3>Look around</h3>
+  <ul><li>Swipe, drag or scroll sideways. The arrow buttons and arrow keys work too.</li><li>Drag slowly to compare two screens, then let go and the nearest one settles into place.</li><li>Tap the phone to open the link for that screen. Here, each link goes to the specimen's museum record.</li></ul>
+  <h3>Make it yours</h3>
+  <ul><li>Press Customize, then replace the images with your own or drop files onto the page.</li><li>Give each screen a caption, a backdrop and a link.</li><li>Pick a ready-made look, or set the phone finish, spacing, tilt, arc, blur, fonts, colours and arrows yourself.</li></ul>
+  <h3>Good to know</h3>
+  <p>Your changes and images stay in this browser, and nobody else sees them. Start over brings the insects back. Image sources and licences are in Customize, under Image credits.</p>
+  <button class="b" id="got">Start exploring</button>
+</div></dialog>
+
+<script>{
+const $=i=>document.getElementById(i),gb=n=>'https://www.gbif.org/occurrence/'+n;
+const AM='Auckland Museum, CC BY 4.0',LX='National Museum of Natural History, Luxembourg, CC0',UT='University of Texas at Austin, CC0';
+// The nine starting screens. `src` is a file beside this page, or a data: URI for an image added in the panel.
+const START=[
+ {id:'morpho',name:'Morpho',sci:'Morpho rhetenor',bg:'#7a3418',link:gb(3818591309),by:UT},
+ {id:'comet',name:'Comet moth',sci:'Argema mittrei',bg:'#0d4448',link:gb(4947296488),by:AM},
+ {id:'goliath',name:'Goliath',sci:'Goliathus goliatus',bg:'#8a5c14',link:gb(6362379554),by:LX},
+ {id:'leaf',name:'Leaf insect',sci:'Phyllium giganteum',bg:'#123f2c',link:gb(1826412234),by:'Trustees of the Natural History Museum, London, CC BY 4.0'},
+ {id:'ulysses',name:'Ulysses',sci:'Papilio ulysses',bg:'#9c3d2c',link:gb(2805266916),by:UT},
+ {id:'scarab',name:'Scarab',sci:'Chrysina resplendens',bg:'#17265a',link:gb(1039154758),by:'Jerry Domian, Yale Peabody Museum, CC0'},
+ {id:'birdwing',name:'Birdwing',sci:'Ornithoptera priamus',bg:'#6b1f35',link:gb(3322959899),by:AM},
+ {id:'jewel',name:'Jewel beetle',sci:'Chrysochroa mirabilis',bg:'#2f6b5e',link:gb(1891612217),by:LX},
+ {id:'weiskei',name:'Swallowtail',sci:'Graphium weiskei',bg:'#7d4a63',link:gb(4947293218),by:AM}
+].map(s=>({src:`img/${s.id}.webp`,fit:'inset',...s}));
+const DEF={finish:'graphite',metal:'#5a6b7d',size:100,pr:15,island:true,home:true,
+ cr:7,gap:4,tilt:16,arc:5,blur:2,bright:72,fade:88,
+ heading:'Insect atlas',font:'caslon',capSize:15,cap:'#fbf3e2',div:true,sub:true,
+ stage:'#14211d',follow:true,glow:'#3f6455',glowA:65,
+ arrows:true,icon:'chevron',shape:'round',ai:'#f6efe0',ahi:'#14211d',ahb:'#f0c869',count:true,hint:true};
+const METAL={graphite:'linear-gradient(100deg,#6d7178,#2d2f33 12%,#45484d 50%,#26282b 88%,#7b7f86)',silver:'linear-gradient(100deg,#fff,#b9bcc0 12%,#e8eaec 50%,#a9acb0 88%,#fff)',titanium:'linear-gradient(100deg,#d9cfc0,#8d8376 12%,#b5aa9a 50%,#7f766a 88%,#e2d8c9)',gold:'linear-gradient(100deg,#ffe9bd,#b08a4c 12%,#dcb978 50%,#9b773c 88%,#ffeec9)',rose:'linear-gradient(100deg,#ffdcd6,#b9807a 12%,#dba9a2 50%,#a56e68 88%,#ffe3de)'};
+const FONT={caslon:"'Libre Caslon Display',Georgia,serif",dm:"'DM Serif Display',Georgia,serif",garamond:"'Cormorant Garamond',Georgia,serif",figtree:"Figtree,system-ui,sans-serif",grotesk:"'Space Grotesk',system-ui,sans-serif"};
+const LOOK={
+ 'Museum drawer':DEF,
+ 'Flat shelf':{tilt:0,arc:0,gap:4,blur:1.5,bright:62,fade:85,cr:7,finish:'graphite',stage:'#17212b',follow:false,glow:'#38505a',glowA:75,ai:'#f6efe0'},
+ 'Daylight':{finish:'silver',stage:'#e9e4d6',follow:false,glow:'#ffffff',glowA:100,tilt:10,arc:3,bright:100,fade:90,blur:1,ai:'#22261f',ahi:'#ffffff',ahb:'#22261f'},
+ 'App launch':{finish:'titanium',font:'figtree',capSize:12,div:false,tilt:28,arc:0,gap:-6,blur:0,bright:80,fade:100,cr:12,stage:'#101014',follow:true,glowA:90,ai:'#f6efe0'}};
+const KEY='phone-arc-carousel-1',clone=o=>JSON.parse(JSON.stringify(o)),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),mod=(a,n)=>((a%n)+n)%n;
+let o={...DEF},S=clone(START),pos=1,cur=1;
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.S)&&d.S.length){o={...DEF,...d.o};S=d.S;pos=cur=clamp(d.cur|0,0,S.length-1)}}catch(e){}
+let saveT;const say=t=>$('msg').textContent=t;
+const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify({o,S,cur}))}catch(e){say('These images are too large for this browser to remember. They stay until you close the page.')}},300)};
+
+// ---- faces: text always goes in as text, never as markup
+const LOOPS=61;let step=300,els=[],N=S.length,dpos=[];
+function face(s,i){const f=document.createElement('div');f.className='face'+(s.fit==='full'?' full':'');
+ const im=new Image();im.src=s.src;im.alt='';im.draggable=false;f.append(im);
+ if(s.name||(o.sub&&s.sci)){const t=document.createElement('div'),h=document.createElement('hr'),p=document.createElement('small'),b=document.createElement('b');t.className='txt';p.textContent=o.sub?s.sci||'':'';b.textContent=s.name;t.append(h,p,b);f.append(t)}return f}
+function build(){N=S.length;$('cards').replaceChildren();$('scrs').replaceChildren();
+ els=S.map((s,i)=>{const c=document.createElement('div'),r=document.createElement('div');c.className='card';r.className='scr';
+  for(const e of[c,r]){e.style.background=s.bg;e.append(face(s,i))}$('cards').append(c);$('scrs').append(r);return{c,r}});
+ $('thumbs').replaceChildren(...S.map((s,i)=>{const b=document.createElement('button'),m=new Image();m.src=s.src;m.alt='';b.append(m);b.style.background=s.bg;b.setAttribute('aria-label','Edit '+(s.name||'screen '+(i+1)));b.onclick=()=>go(near(i));return b}));
+ track();mark()}
+
+// ---- geometry
+function layout(){const st=$('stage'),W=st.clientWidth,H=st.clientHeight,s=st.style,foot=(o.arrows||o.count?52:0)+(o.hint?22:0)+26;
+ const top=$('app').classList.contains('open')&&innerWidth<=860?14:clamp(H*.05,16,64),room=H-foot-top-(W<560&&!$('app').classList.contains('open')?48:0);
+ const h=Math.max(200,Math.min(room,W*.61/.475)*o.size/100),w=h*.475,bz=w*.026,sw=w-2*bz;
+ const set=(k,v)=>s.setProperty('--'+k,v);
+ set('fh',h+'px');set('fw',w+'px');set('bz',bz+'px');set('pr',sw*o.pr/100+'px');set('cy',(H-foot-room/2)+'px');
+ const cw=sw*.9;set('cw',cw+'px');set('ch',cw*1.78+'px');set('cr',cw*o.cr/100+'px');
+ step=Math.round(cw*(1+o.gap/100));dim={cw,sw};
+ set('metal',o.finish==='custom'?`linear-gradient(100deg,color-mix(in srgb,${o.metal},#fff 45%),color-mix(in srgb,${o.metal},#000 35%) 12%,${o.metal} 50%,color-mix(in srgb,${o.metal},#000 40%) 88%,color-mix(in srgb,${o.metal},#fff 45%))`:METAL[o.finish]);
+ set('stage',o.stage);set('glowA',o.glowA/100);set('cap',o.cap);set('cf',FONT[o.font]);set('cs',o.capSize+'cqw');
+ set('ai',o.ai);set('ahi',o.ahi);set('ahb',o.ahb);set('ar',o.shape==='round'?'50%':o.shape==='soft'?'14px':'2px');
+ s.color=o.ai;$('head').textContent=o.heading;$('head').hidden=!o.heading;$('head').style.display=o.heading?'':'none';
+ $('island').hidden=!o.island;$('home').hidden=!o.home;$('phone').classList.toggle('nodiv',!o.div);$('cards').classList.toggle('nodiv',!o.div);
+ $('prev').hidden=$('next').hidden=!o.arrows;for(const b of[$('prev'),$('next')])b.style.display=o.arrows?'':'none';
+ $('count').style.display=o.count?'':'none';$('row').style.display=o.arrows||o.count?'':'none';$('hint').style.display=o.hint?'':'none';
+ const p={chevron:'M15 5l-7 7 7 7',arrow:'M20 12H4M10 6l-6 6 6 6',triangle:'M16 6v12L7 12z'}[o.icon],v=x=>`<svg viewBox="0 0 24 24" ${x}><path d="${p}"/></svg>`;
+ $('prev').innerHTML=v('');$('next').innerHTML=v('style="transform:scaleX(-1)"');
+ track()}
+let dim={cw:300,sw:330};
+
+// ---- the track is a real scroller, so touch, trackpad and momentum are the browser's own.
+// It holds the set many times over and quietly re-centres, which makes the loop endless.
+const sc=$('scroll');let base=0,hold=false,lastW=0;
+function track(){const n=N*LOOPS,W=sc.clientWidth,pad=Math.max(0,(W-step)/2);hold=true;lastW=W;
+ const a=$('link')||Object.assign(document.createElement('a'),{id:'link',target:'_blank',rel:'noopener',draggable:false});
+ const t=$('track');t.style.width=n*step+2*pad+'px';
+ if(t.dataset.n!=n){t.replaceChildren(a,...Array.from({length:n+2},()=>document.createElement('i')));t.dataset.n=n}
+ const k=t.querySelectorAll('i');k.forEach((e,i)=>{e.style.width=(i&&i<=n?step:pad)+'px';if(!i||i>n)e.style.scrollSnapAlign='none'});
+ base=N*(LOOPS>>1);sc.scrollLeft=(base+mod(cur,N))*step;hold=false;draw()}
+const at=()=>sc.scrollLeft/step,near=i=>{const p=Math.round(at());let d=mod(i-p,N);if(d>N/2)d-=N;return p+d};
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+let aim=null;
+function go(p){aim=p;sc.scrollTo({left:p*step,behavior:calm.matches?'auto':'smooth'});touched()}
+const turn=d=>go((aim??Math.round(at()))+d);
+function touched(){$('hint').style.opacity=0}
+const rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+
+function draw(){if(sc.clientWidth!==lastW)return; // mid-resize: layout() is about to run
+ pos=at();const{cw,sw}=dim;
+ els.forEach(({c,r},i)=>{let d=mod(i-pos,N);if(d>N/2)d-=N;const a=Math.abs(d),g=Math.sign(d);
+  if(a<1){r.style.display='';r.style.transform=`translate3d(${d*100}%,0,0)`}else r.style.display='none';
+  // with two or three screens the far side has nothing to show, so hide past the wrap point
+  if(a>3.2||a<.001){c.style.visibility='hidden';return}c.style.visibility='';
+  const f=Math.max(0,a-1),u=Math.min(1,a),k=1-.1*f,G=1+o.gap/100;
+  let x=u*cw*G;for(let j=0;j<f;j+=.05)x+=cw*G*.05*(1-.1*(j+.5))*(1-o.tilt/220);
+  const rot=o.arc*a*g,y=cw*o.arc/100*a*a*1.1;
+  c.style.transform=`translate3d(${g*x}px,${y}px,0) rotateZ(${rot}deg) rotateY(${-g*o.tilt*Math.min(a,2)}deg) scale(${k})`;
+  const bl=Math.round(o.blur*u*(1+.7*f)*4)/4,br=1-(1-o.bright/100)*u*(1+.35*f);
+  c.style.filter=(bl?`blur(${bl}px) `:'')+(br<.995?`brightness(${br.toFixed(2)})`:'')||'none';
+  c.style.opacity=clamp(1-(1-o.fade/100)*u-.22*f,0,1);c.style.zIndex=9-Math.round(a)});
+ if(o.follow){const a=rgb(S[mod(Math.floor(pos),N)].bg),b=rgb(S[mod(Math.floor(pos)+1,N)].bg),t=pos-Math.floor(pos);
+  $('stage').style.setProperty('--glow',`rgb(${a.map((v,i)=>Math.round((v+(b[i]-v)*t)*1.15+14))})`)}else $('stage').style.setProperty('--glow',o.glow);
+ const i=mod(Math.round(pos),N);if(i!==cur){cur=i;mark();save()}}
+function mark(){const s=S[cur];if(!s)return;$('count').textContent=`${cur+1} / ${N}`;$('live').textContent=`${s.name||'Screen'}, ${cur+1} of ${N}`;
+ [...$('thumbs').children].forEach((b,i)=>b.setAttribute('aria-current',i===cur));
+ const a=$('link'),ok=/^https?:\/\//i.test(s.link||'');if(a){if(ok)a.href=s.link;else a.removeAttribute('href');a.setAttribute('aria-label',ok?'Open '+(s.name||'this screen'):'');a.style.cursor=ok?'pointer':''}
+ fields('gSlide')}
+let raf=0,settle;
+sc.addEventListener('scroll',()=>{if(hold)return;raf||=requestAnimationFrame(()=>{raf=0;draw()});clearTimeout(settle);settle=setTimeout(rest,160)},{passive:true});
+function rest(){if(down||touching){settle=setTimeout(rest,200);return}aim=null;const p=Math.round(at());if(Math.abs(p-base)>N*12&&Math.abs(at()-p)<.02)sc.scrollLeft=(base+mod(p,N))*step}
+let touching=false;sc.addEventListener('touchstart',()=>{touching=true;aim=null;touched()},{passive:true});for(const e of['touchend','touchcancel'])sc.addEventListener(e,()=>touching=false,{passive:true});
+
+// mouse drag: follow the hand, then settle on the nearest screen in the direction thrown
+let down=null,moved=false;
+sc.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;down={x:e.clientX,l:sc.scrollLeft,v:0,px:e.clientX,t:e.timeStamp};moved=false;aim=null});
+addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.x;if(!moved&&Math.abs(dx)<5)return;if(!moved){moved=true;sc.classList.add('drag');touched()}
+ const dt=Math.max(1,e.timeStamp-down.t);down.v=.7*down.v+.3*(e.clientX-down.px)/dt;down.px=e.clientX;down.t=e.timeStamp;sc.scrollLeft=down.l-dx});
+function up(e){if(!down)return;const v=e.timeStamp-down.t>90?0:down.v,start=Math.round(down.l/step);down=null;if(!moved)return;
+ let p=Math.round(at()-v*180/step);if(p===start&&Math.abs(v)>.35)p-=Math.sign(v);go(p);
+ const end=()=>{if(down)return;sc.classList.remove('drag')};calm.matches?end():setTimeout(end,650)}
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
+sc.addEventListener('dragstart',e=>e.preventDefault());
+sc.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false;return}if(e.target.closest('a[href]'))return;
+ const r=sc.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,w=dim.sw/2;if(Math.abs(x)>w)go(Math.round(at())+Math.sign(x)*(Math.abs(x)>dim.cw*1.5?2:1))},true);
+addEventListener('keydown',e=>{if(e.target.closest('input,select,#panel,dialog')||e.metaKey||e.ctrlKey||e.altKey)return;
+ const f={ArrowLeft:()=>turn(-1),ArrowRight:()=>turn(1),Home:()=>go(near(0)),End:()=>go(near(N-1))}[e.key];if(f){e.preventDefault();f()}});
+$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
+
+// ---- panel: [key, label, kind, ...options]
+const R='range',C='color',T='text',B='check',L='list';
+const FORM={
+ gSlide:[['name','Caption',T],['sci','Small line above it',T],['bg','Backdrop',C],['fit','Image fit',L,{inset:'Inset, above the caption',full:'Whole display'}],['link','Link when the phone is tapped','url']],
+ gPhone:[['finish','Finish',L,{graphite:'Graphite',silver:'Silver',titanium:'Natural titanium',gold:'Gold',rose:'Rose',custom:'Your own colour'}],['metal','Your own colour',C],['size','Frame size',R,55,110,1,'%'],['pr','Screen corners',R,0,20,.5,'%'],['island','Dynamic Island',B],['home','Home bar',B]],
+ gCards:[['gap','Spacing',R,-30,40,1,'%'],['tilt','Tilt',R,0,55,1,'°'],['arc','Arc',R,-12,14,.5,'°'],['cr','Card corners',R,0,24,.5,'%'],['blur','Blur',R,0,10,.5,'px'],['bright','Brightness',R,20,120,1,'%'],['fade','Opacity',R,0,100,1,'%']],
+ gText:[['heading','Collection heading',T],['font','Caption font',L,{caslon:'Libre Caslon',dm:'DM Serif',garamond:'Cormorant Garamond',figtree:'Figtree',grotesk:'Space Grotesk'}],['capSize','Caption size',R,8,20,.5,''],['cap','Caption colour',C],['sub','Small line',B],['div','Dividers',B]],
+ gStage:[['stage','Background',C],['follow','Glow follows the backdrop',B],['glow','Glow colour',C],['glowA','Glow strength',R,0,100,1,'%']],
+ gNav:[['arrows','Arrows',B],['icon','Arrow icon',L,{chevron:'Chevron',arrow:'Arrow',triangle:'Triangle'}],['shape','Button shape',L,{round:'Round',soft:'Rounded square',square:'Square'}],['ai','Icon and text colour',C],['ahi','Hover icon',C],['ahb','Hover background',C],['count','Position counter',B],['hint','Swipe hint',B]]};
+for(const g in FORM){for(const[k,label,t,a,b,s]of FORM[g]){const f=document.createElement('label');f.className='f';f.dataset.k=k;
+  const n=document.createElement('span');n.textContent=label;let e;
+  if(t===L){e=document.createElement('select');for(const v in a)e.add(new Option(a[v],v))}else{e=document.createElement('input');e.type=t===B?'checkbox':t;if(t===R){e.min=a;e.max=b;e.step=s}}
+  e.id=g+'-'+k;f.append(n);if(t===R)f.append(document.createElement('output'));f.append(e);$(g).append(f);
+  e.addEventListener('input',()=>{const v=t===B?e.checked:t===R?+e.value:e.value;
+   if(g==='gSlide'){S[cur][k]=v;if(k==='bg'){els[cur].c.style.background=els[cur].r.style.background=v;$('thumbs').children[cur].style.background=v;draw()}else{for(const x of['c','r'])els[cur][x].replaceChildren(face(S[cur],cur));if(k==='link')mark()}}
+   else{o[k]=v;if(k==='sub')build();layout();fields(g)}save()})}fields(g)}
+function fields(g){const src=g==='gSlide'?S[cur]:o;for(const[k,,t,,,,u]of FORM[g]){const e=$(g+'-'+k);if(!e)continue;const v=src[k];if(t===B)e.checked=!!v;else if(document.activeElement!==e||t!==T&&t!=='url')e.value=v??'';
+  if(t===R)e.previousSibling.textContent=v+(u||'')}
+ const hide=(id,h)=>{const e=$(id);if(e)e.parentNode.style.display=h?'none':''};
+ hide('gPhone-metal',o.finish!=='custom');hide('gStage-glow',o.follow)}
+const all=()=>Object.keys(FORM).forEach(fields);
+for(const n in LOOK){const b=document.createElement('button');b.className='b';b.textContent=n;b.onclick=()=>{o={...DEF,...LOOK[n],heading:o.heading};build();layout();all();save()};$('presets').append(b)}
+$('credits').append(...START.map(s=>{const l=document.createElement('li'),a=document.createElement('a');a.href=s.link;a.target='_blank';a.rel='noopener';a.textContent=s.sci;l.append(a,'. '+s.by+'. Background removed, shadow added.');return l}));
+
+// ---- images: shrunk in the browser, never uploaded anywhere
+async function read(f){const u=URL.createObjectURL(f);try{const m=new Image();m.src=u;await m.decode();const w=m.naturalWidth||800,h=m.naturalHeight||800,k=Math.min(1,1400/Math.max(w,h)),c=document.createElement('canvas');
+  c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(m,0,0,c.width,c.height);
+  const px=(a,b)=>x.getImageData(clamp(a,0,c.width-1),clamp(b,0,c.height-1),1,1).data,cs=[px(0,0),px(1e5,0),px(0,1e5),px(1e5,1e5)],clear=cs.some(p=>p[3]<250);
+  let d=c.toDataURL(clear?'image/webp':'image/jpeg',.84);
+  const hex=clear?'#26332e':'#'+[0,1,2].map(i=>Math.round(cs.reduce((s,p)=>s+p[i],0)/4).toString(16).padStart(2,'0')).join('');
+  return{src:d,bg:hex,fit:h/w>1.6?'full':'inset'}}finally{URL.revokeObjectURL(u)}}
+const title=f=>f.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').slice(0,24);
+async function take(list,replace){const fs=[...list].filter(f=>f.type.startsWith('image/'));if(!fs.length)return say('Choose an image file, such as a PNG, JPEG or WebP.');say('Adding…');let bad=0,j=cur;
+ for(const f of fs){try{const r=await read(f),s={id:'u'+Date.now()+Math.random(),name:r.fit==='full'?'':title(f),sci:'',link:'',by:'',...r};if(replace&&f===fs[0])S[j]=s;else S.splice(++j,0,s)}catch(e){bad++}}
+ cur=j;build();layout();all();save();say(bad?`${bad} file${bad>1?'s':''} could not be read as an image.`:'Done. Images stay in this browser.')}
+$('drop').onclick=()=>$('file').click();$('add').onclick=()=>$('files').click();
+$('file').onchange=e=>{take(e.target.files,true);e.target.value=''};$('files').onchange=e=>{take(e.target.files,false);e.target.value=''};
+addEventListener('dragover',e=>{e.preventDefault();$('drop').classList.add('on')});addEventListener('dragleave',()=>$('drop').classList.remove('on'));
+addEventListener('drop',e=>{e.preventDefault();$('drop').classList.remove('on');if(e.dataTransfer.files.length){show(true);take(e.dataTransfer.files,true)}});
+const shift=d=>{const j=mod(cur+d,N);[S[cur],S[j]]=[S[j],S[cur]];cur=j;build();save()};$('left').onclick=()=>shift(-1);$('right').onclick=()=>shift(1);
+$('del').onclick=()=>{if(N<=3)return say('Keep at least three screens so there is a card on each side.');S.splice(cur,1);cur=Math.min(cur,S.length-1);build();save()};
+let sure;$('reset').onclick=e=>{const b=e.currentTarget;if(!sure){b.textContent='Tap again to confirm';sure=setTimeout(()=>{sure=0;b.textContent='Start over'},3000);return}clearTimeout(sure);sure=0;b.textContent='Start over';o={...DEF};S=clone(START);cur=1;build();layout();all();save();say('')};
+$('copy').onclick=async e=>{const b=e.currentTarget,t=JSON.stringify({settings:o,screens:S.map(({src,id,by,...s})=>({...s,image:src.startsWith('data:')?'(your own image)':src}))},null,1);
+ try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(x){b.textContent='Could not copy'}setTimeout(()=>b.textContent='Copy settings',1800)};
+function show(v){$('app').classList.toggle('open',v);$('open').setAttribute('aria-expanded',v);layout();if(v)$('close').focus({preventScroll:true});else $('open').focus({preventScroll:true})}
+$('open').onclick=()=>show(true);$('close').onclick=()=>show(false);
+$('panel').addEventListener('keydown',e=>{if(e.key==='Escape')show(false)});
+$('what').onclick=()=>{$('about').showModal();$('about').scrollTop=0};$('got').onclick=()=>$('about').close();$('about').onclick=e=>{if(e.target===$('about'))$('about').close()};
+build();layout();
+const sizer=new ResizeObserver(()=>layout());sizer.observe($('stage'));
+}</script>
+</body></html>

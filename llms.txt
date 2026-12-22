@@ -1,0 +1,51 @@
+# Awesome Design Skills and Artifacts
+
+> A collection of Claude artifacts, design skills, newsletter templates and motion tools by Karo Zieminski, author of Product with Attitude.
+
+- Author: Karo Zieminski
+- Homepage: https://productwithattitude.com/
+- Newsletter: https://karozieminski.substack.com/
+- Repository: https://github.com/karozi/awesome-design-skills-and-artifacts
+
+## Claude artifacts
+
+- [Phone Arc Carousel](https://claude.ai/artifact/81K44nAP3J5LEBm3qVwNx8): Phone Arc Carousel shows app screenshots, photos or illustrations one at a time inside an iPhone mockup. The cards on either side tilt, blur and fade along an arc, so visitors see what comes next. It opens with nine museum insect specimens. Source code in this repo.
+- [Self-updating TV Screen](https://claude.ai/artifact/UVc1pao5YpA5FEqWocWjyU): Self-updating TV Screen is a lime retro television that shows your newest article. The cover plays on the screen. The headline, summary, read button and three earlier issues sit beside it. It is made for newsletter writers who want a latest-post showcase with character. Source code in this repo.
+- [Product with Attitude Zine](https://karozieminski.substack.com/p/substack-about-page-zine-claude): Product with Attitude Zine turns a Substack About page into a twelve-page flip-through magazine. The spreads cover critical AI literacy, learning paths, tools, the weekly community rhythm and reader quotes. The look is a cut-and-paste fanzine in lime, ink and paper. Full article on Substack, for paid subscribers. Code not in this repo.
+- [Attitude Artifacts Reel](https://claude.ai/artifact/T9aonw7dYtf5FtvHTycP6X): Attitude Artifacts Reel is a silent 9:16 video made from code. Bold grey and black type leads into a phone mockup with a focus timer, then an end card. The folder holds the finished MP4 and the live HTML source, so you can change every word on screen. Source code in this repo.
+
+## Design skills and guides
+
+- [32 Free Product Design Skills for ChatGPT Work](https://karozieminski.substack.com/p/free-product-design-skills-chatgpt-work): A free collection of 32 editable product design skills for ChatGPT Work. The workflows run from framing the problem to measuring what changed after launch.
+- [Turn Your Substack About Page Into a Zine](https://karozieminski.substack.com/p/substack-about-page-zine-claude): A guide to making a welcome zine for new readers. It shows how Karo Zieminski used Claude Artifacts to rebuild the Product with Attitude About page.
+
+## Newsletter hero sections (paid members)
+
+- [Frosted Cat](https://productwithattitude.com/design-resources#frosted-cat): A minimalist poster-style newsletter hero. A black cat emerges through a frosted off-white surface. One yellow accent, everything else black and grey.
+- [Nocturne Hummingbird](https://productwithattitude.com/design-resources#nocturne-hummingbird): A dark newsletter hero built like a natural-history plate. A painterly hummingbird with glowing coral stained-glass wings fills a pure black page.
+- [Waterline Editorial](https://productwithattitude.com/design-resources#watercolor-editorial): A watercolor newsletter hero. A woman with copper hair sits half under deep green water. The italic headline splits at the waterline.
+- [Fogged Glass](https://productwithattitude.com/design-resources#fogged-glass): A photographic newsletter hero. Condensation covers a portrait, and one wiped-clear band reveals a pair of eyes. The headline splits across the fog.
+- [Graffiti Editorial](https://productwithattitude.com/design-resources#graffiti-editorial): A street-art newsletter hero. CMYK spray-paint splatter covers vintage print illustrations, with multicolor display type and hard offset shadows.
+- [Surreal Collage](https://productwithattitude.com/design-resources#surreal-collage): A collage newsletter hero. Paper planes and a balloon float over halftone mountains, under a cobalt-to-peach sky with a wax-seal sun.
+- [Futurist Glass](https://productwithattitude.com/design-resources#futurist-glass): A futuristic minimalist newsletter hero. One portrait splits into a blue panel, a sharp macro face and a frosted-glass blur.
+- [Dark Botanical Glass](https://productwithattitude.com/design-resources#dark-botanical-glass): A dark glassmorphism newsletter hero. Mossy forest photography bleeds in from both edges around a frosted email signup.
+- [Alpine Coordinates](https://productwithattitude.com/design-resources#alpine-coordinates): A travel-editorial newsletter hero. A giant outlined wordmark floats over golden-hour Dolomites, with a coordinates line and a frosted signup.
+- [Generative Studio](https://productwithattitude.com/design-resources#generative-studio): A generative-art newsletter hero. A monochrome particle form spreads across a technical grid, with a bold headline and one lime highlight.
+- [Paper Terrain](https://productwithattitude.com/design-resources#paper-terrain): A surreal newsletter hero. Desert dunes are made of giant open-book pages. A woman in a red dress is the only vivid color.
+
+## Design and email tools (paid members)
+
+- [Silk Shader Background](https://productwithattitude.com/design-resources#11-silk-shader-background): A full-screen animated silk background for websites. Slow folds drift with time and tilt toward the cursor. Four palettes, film grain, a CSS fallback and zero dependencies.
+- [Motion Icon Pack](https://productwithattitude.com/design-resources#12-motion-icon-pack): Eight animated icons for newsletter moments: Send, Notify, Subscribed, Like, AI sparkle, Typing, Read more and Unlock. Each one is under 1 KB.
+- [SVG Backdrop Generator](https://productwithattitude.com/design-resources#13-svg-backdrop-generator): A generator for waves, blob scenes, layered peaks and topographic lines. Six palettes, three sizes for headers and social, and SVG or 2x PNG export.
+- [Dispatch Weekly MJML Template](https://productwithattitude.com/design-resources#14-mjml-newsletter): A responsive newsletter email template in MJML. It has a lead story, a stat strip, a numbered list, a framework card, a poll and a paid upgrade. It compiles to Outlook-safe HTML.
+- [Lifecycle Email Set (React Email)](https://productwithattitude.com/design-resources#15-react-email-lifecycle): Three React Email templates for the reader funnel: Welcome, Upgrade thank-you and Win-back. All three share one theme file.
+
+## Demo videos without a video editor (paid members)
+
+- [Scripted Product Demo](https://productwithattitude.com/design-resources#16-scripted-product-demo): A 20-second product demo made entirely from code. A big cursor clicks through a fictional AI tool while the camera zooms, captions guide the story and a title card closes it.
+- [AI Concepts as Little Machines](https://productwithattitude.com/design-resources#17-ai-explainer-machines): Six AI concepts you can operate like gadgets: tokens, context windows, temperature, embeddings, RAG and agents. Temperature is a gumball machine. RAG is a card catalog.
+- [Cue Composer](https://productwithattitude.com/design-resources#18-cue-composer): An in-browser composer that writes an original soundtrack timed to your video. Pick a mood, set the tempo and the beat drop, list your cuts, then export WAV.
+- [Motion Sandbox](https://productwithattitude.com/design-resources#19-motion-sandbox): A sandbox for testing UI motion on a real app screen. Click a component, try presets, tune the timing and easing, then copy CSS keyframes or Web Animations code.
+- [Launch Trailer Kit](https://productwithattitude.com/design-resources#20-launch-trailer-kit): An 18-second kinetic launch trailer drawn on canvas at 1920 × 1080. Words, tiles and stats land on the beat. Includes a rendered MP4 with music and a GIF.
+- [Render Pipeline](https://productwithattitude.com/design-resources#21-render-pipeline): A Node script that turns an HTML demo into an MP4 and an optimized GIF. It renders frame by frame or records a live page, and can add a soundtrack.

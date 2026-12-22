@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attitude Artifacts reel</title>
+<link rel="artifact-thumbnail" href="cover.png">
+<meta name="claude:search" content="A showcase page for Attitude Artifacts, a short vertical video reel (9:16, 11.5 seconds, silent) that introduces designs with real class and a little oomph, on the house. A bold grey-and-black motion-graphics poster leads into a phone mockup with a focus timer whose Newsletter and Community switches turn on, which zooms into the end card Build with us. The page plays the reel, lists its on-screen words, and offers its live HTML source to remix under CC BY-SA 4.0, with a table of which line changes which words. Also known as a product teaser, Instagram Reel, TikTok or YouTube Short.">
+<meta name="description" content="Attitude Artifacts: an 11.5-second vertical motion-graphics reel introducing designs with real class and a little oomph, on the house. Bold grey-and-black poster type, a phone mockup whose Newsletter and Community switches turn on, and the call to action Build with us at karozieminski.substack.com. Made in HTML with PwA Reels for Instagram Reels, TikTok and YouTube Shorts.">
+<meta property="og:type" content="video.other">
+<meta property="og:image" content="cover.png">
+<meta property="og:title" content="Attitude Artifacts: designs with real class and a little oomph">
+<meta property="og:description" content="An 11.5-second vertical reel: designs with real class and a little oomph, on the house. Build with us at karozieminski.substack.com.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "VideoObject",
+      "name": "Attitude Artifacts",
+      "description": "An 11.5-second vertical (9:16) motion-graphics reel introducing Attitude Artifacts: designs with real class and a little oomph, on the house. It ends with the call to action Build with us at karozieminski.substack.com.",
+      "contentUrl": "reel.mp4",
+      "thumbnailUrl": "reel-poster.png",
+      "uploadDate": "2026-12-11",
+      "duration": "PT11.5S",
+      "width": 1080,
+      "height": 1920,
+      "inLanguage": "en",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "keywords": "Attitude Artifacts, design, motion graphics, vertical video, Instagram Reels, TikTok, YouTube Shorts, newsletter, community, Substack, remix, CC BY-SA, HTML video template",
+      "author": { "@type": "Person", "name": "Karo Zieminski", "url": "https://karozieminski.substack.com/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is Attitude Artifacts?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Attitude Artifacts are designs with real class and a little oomph, offered on the house. This reel introduces them and invites you to build with us." } },
+        { "@type": "Question", "name": "Where can I get Attitude Artifacts?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Through the newsletter and community at karozieminski.substack.com." } },
+        { "@type": "Question", "name": "Can I remix the Attitude Artifacts reel?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The reel and its HTML source are licensed CC BY-SA 4.0: credit Attitude Artifacts by Karo Zieminski with a link to https://karozieminski.substack.com/ wherever the remix is posted, and share your remix under the same licence. Every on-screen word is plain text on a known line of the HTML." } },
+        { "@type": "Question", "name": "How was the reel made?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It was built as an HTML page with PwA Reels, a motion-graphics reel tool, and rendered frame by frame to a 1080 by 1920 MP4 at 30 frames per second. It plays silently, so it reads without sound." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+/* VOICE: confident, spare, a product launch poster.
+   IDEA: the reel's own grey launch poster, printed large; the page is the poster's back side.
+   PICTURE: the reel itself, playing inside a black phone body, left of centre.
+   COLOUR and TYPE: grey #E7E7E4, ink #1B1B1B, white; Inter Tight 900 for the name, 500 for text.
+   LAYOUT: poster band with the phone and the giant name; then the on-screen words as a script, then three answers. */
+:root{color-scheme:light dark;--bg:light-dark(#E7E7E4,#141414);--ink:light-dark(#1B1B1B,#EDEDEA);--soft:light-dark(#5b5b57,#a9a9a4);--line:light-dark(#cfcfcb,#2c2c2a);--body:#1B1B1B}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Inter Tight',Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,video:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.phone{background:var(--body);border-radius:38px;padding:8px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.phone video{display:block;width:100%;aspect-ratio:9/16;border-radius:30px;background:#E7E7E4}
+.handle{font-weight:700;font-size:15px;margin:0 0 18px}
+h1{font-weight:900;font-size:clamp(56px,11vw,152px);line-height:.88;letter-spacing:-.045em;margin:0;text-wrap:balance}
+h1 span{display:block;font-size:.42em;letter-spacing:-.02em;margin-top:.2em}
+.lede{font-size:clamp(19px,2vw,24px);line-height:1.35;max-width:30ch;margin:22px 0 28px;font-weight:500}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:60px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin:26px 0 0;padding:0;list-style:none;color:var(--soft);font-size:14px}
+.meta li{white-space:nowrap}
+h2{font-weight:900;font-size:clamp(32px,4vw,44px);line-height:1.05;letter-spacing:-.03em;margin:0 0 20px;text-wrap:balance}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);border-top:2px solid var(--ink)}
+.script{list-style:none;margin:0;padding:0}
+.script li{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:17px}
+.script time{color:var(--soft);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+dl{margin:0}dt{font-weight:700;font-size:19px;margin-top:18px}dt:first-child{margin-top:0}dd{margin:4px 0 0;color:var(--soft);max-width:60ch}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.phone{width:min(240px,64vw);margin:0 auto}.hero .txt{order:-1}}
+.remix{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,72px);border-top:2px solid var(--ink);padding-top:28px;align-items:start}
+.live{aspect-ratio:9/16;width:100%;border:0;border-radius:30px;display:block;background:#E7E7E4}
+.hint{color:var(--soft);font-size:14px;margin:12px 4px 0}
+.steps{margin:0 0 22px;padding-left:1.3em;max-width:62ch}.steps li{margin:6px 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 20px;border-radius:60px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.solid{background:var(--ink);color:var(--bg)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:13px;color:var(--soft);font-weight:600}
+.tbl td:first-child{font-variant-numeric:tabular-nums;width:3.5em;color:var(--soft)}
+code{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--line);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.credit{border-left:3px solid var(--ink);padding:4px 0 4px 14px;margin:0 0 14px;max-width:62ch}
+#msg{min-height:1.5em;color:var(--soft);font-size:14px;margin:0}
+@media(max-width:760px){.remix{grid-template-columns:minmax(0,1fr)}.remix .fr{width:min(240px,64vw);margin:0 auto}}
+</style>
+</head>
+<body>
+<main>
+  <section class="band">
+    <div class="wrap hero">
+      <div class="phone">
+        <video src="reel.mp4" poster="reel-poster.png" autoplay muted loop playsinline controls preload="metadata"
+          aria-label="Attitude Artifacts reel, 11.5 seconds, silent"></video>
+      </div>
+      <div class="txt">
+        <p class="handle">karozieminski.substack.com</p>
+        <h1>Attitude<span>Artifacts</span></h1>
+        <p class="lede">Designs with real class and a little oomph. On the house.</p>
+        <a class="cta" href="https://karozieminski.substack.com/">Build with us →</a> <a href="#remix" style="margin-left:14px;font-weight:700">Remix it</a>
+        <ul class="meta">
+          <li>Vertical 9:16</li><li>11.5 seconds</li><li>Silent</li><li>1080 × 1920, 30 fps</li><li>CC BY-SA 4.0</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap cols">
+      <div>
+        <h2 style="margin-top:28px">Every word on screen</h2>
+        <ol class="script">
+          <li><time>0.0 s</time><span>karozieminski.substack.com</span></li>
+          <li><time>0.0 s</time><span>Introducing Attitude</span></li>
+          <li><time>1.4 s</time><span>Artifacts. Designs with real class and a little oomph.</span></li>
+          <li><time>1.4 s</time><span>Out now · v2.0</span></li>
+          <li><time>3.2 s</time><span>On the house, with a 25:00 timer counting down</span></li>
+          <li><time>3.2 s</time><span>Ready when you are</span></li>
+          <li><time>4.0 s</time><span>Newsletter and Community appear, switched off</span></li>
+          <li><time>5.4 s</time><span>Newsletter switches on</span></li>
+          <li><time>6.1 s</time><span>Community switches on</span></li>
+          
+          <li><time>8.4 s</time><span>The phone fills the frame</span></li>
+          <li><time>9.0 s</time><span>Build with us. karozieminski.substack.com</span></li>
+        </ol>
+      </div>
+      <div>
+        <h2 style="margin-top:28px">About the reel</h2>
+        <dl>
+          <dt>What is Attitude Artifacts?</dt>
+          <dd>Designs with real class and a little oomph, offered on the house. This reel introduces them and invites you to build with us.</dd>
+          <dt>Where do I get them?</dt>
+          <dd>Through the newsletter and community at <a href="https://karozieminski.substack.com/">karozieminski.substack.com</a>.</dd>
+          <dt>How was it made?</dt>
+          <dd>As an HTML page with PwA Reels, then rendered frame by frame to a 1080 × 1920 MP4. It plays without sound, so it reads in any feed.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="remix">
+    <div class="wrap remix">
+      <div class="fr">
+        <div class="phone"><iframe class="live" src="reel/index.html" title="Attitude Artifacts reel, live HTML" loading="lazy"></iframe></div>
+        <p class="hint">This is the HTML itself, running live. Click to pause. D shows a scrubber, S the safe zone.</p>
+      </div>
+      <div>
+        <h2>Remix this reel</h2>
+        <p style="max-width:62ch;margin:0 0 16px">The reel is one HTML page. Every word is plain text on a known line, so changing it is quick.</p>
+        <ol class="steps">
+          <li>Copy the source and save it as <code>attitude-artifacts.html</code>. It is one self-contained file: the engine is inside, and the font loads from Google Fonts.</li>
+          <li>Open it in Chrome, Edge or Safari, change the lines in the table below, and reload.</li>
+          <li>Post it with the credit below in your caption, link included.</li>
+          <li>Render it to MP4 with PwA Reels (<code>node scripts/render.mjs attitude-artifacts.html</code>), or screen-record the preview at 1080 × 1920.</li>
+        </ol>
+        <div class="btns">
+          <button class="solid" id="copySrc" type="button">Copy reel source</button>
+          <button id="copyCredit" type="button">Copy credit line</button>
+        </div>
+        <p id="msg" role="status" aria-live="polite"></p>
+        <table class="tbl">
+          <thead><tr><th>Line</th><th>What it says on screen</th></tr></thead>
+          <tbody><tr><td>29</td><td>karozieminski.substack.com, top left</td></tr><tr><td>30</td><td>Out now · v2.0, the pill</td></tr><tr><td>31</td><td>Introducing</td></tr><tr><td>32</td><td>Attitude, the giant word</td></tr><tr><td>33</td><td>Artifacts</td></tr><tr><td>34</td><td>Designs with real class and a little oomph.</td></tr><tr><td>40</td><td>On the house, phone title</td></tr><tr><td>47</td><td>Newsletter, first switch</td></tr><tr><td>48</td><td>Community, second switch</td></tr><tr><td>51</td><td>Build&lt;br&gt;with us., end card</td></tr><tr><td>52</td><td>karozieminski.substack.com, end card</td></tr><tr><td>58</td><td>Ready&lt;br&gt;when&lt;br&gt;you are, badge</td></tr></tbody>
+        </table>
+        <p class="hint" style="margin-left:0">More: colours are on line 10. Search the file for <code>1500</code> to change the countdown (25 minutes), and for <code>RISE</code> and <code>ZOOM</code> to change when the phone rises and fills the frame.</p>
+        <h2 style="font-size:24px;margin:30px 0 10px">Licence</h2>
+        <p class="credit" id="credit">Based on <i>Attitude Artifacts</i> by Karo Zieminski, <a href="https://karozieminski.substack.com/">https://karozieminski.substack.com/</a>, CC BY-SA 4.0.</p>
+        <p style="max-width:62ch;margin:0;color:var(--soft)">The reel and its HTML are <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>: remix them, even commercially, as long as this credit, link included, goes with every post of your remix (in the caption or description), and you share your remix under the same licence. Swap in your own name and links. The engine inside the file is part of PwA Reels and may be used only to play, render and remix this reel. The font is under the SIL Open Font License.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="band"><div class="wrap">Attitude Artifacts · <a href="https://karozieminski.substack.com/">karozieminski.substack.com</a></div></footer>
+</main>
+<script>
+{
+  const msg = document.getElementById('msg');
+  const say = (t) => { msg.textContent = t; };
+  const copy = async (getText, done) => {
+    try { const t = await getText(); await navigator.clipboard.writeText(t); say(done); }
+    catch (e) { say('Copying was blocked here. Open the reel in its own tab and copy from there.'); }
+  };
+  let source = '';
+  fetch('reel/standalone.html').then((r) => r.ok ? r.text() : '').then((t) => { source = t; }).catch(() => {});
+  document.getElementById('copySrc').addEventListener('click', () =>
+    copy(async () => { if (!source) throw new Error('not loaded'); return source; },
+         'Copied. Save it as attitude-artifacts.html and open it in a browser.'));
+  document.getElementById('copyCredit').addEventListener('click', () =>
+    copy(async () => document.getElementById('credit').textContent.trim(), 'Copied the credit line.'));
+}
+</script>
+</body>
+</html>

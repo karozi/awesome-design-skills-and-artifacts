@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-updating TV Screen</title>
+<meta name="claude:search" content="A retro lime television that broadcasts the newest article from the Product with Attitude newsletter, with its cover on screen, headline, summary, a read button and the three previous issues. A remixable showcase template: swap one data block at the top of the code to feature your own latest post. Also called a latest-post widget, newsletter showcase or what's-new card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Open+Sans:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<script>
+/* =====================================================================
+   REMIX ME: this ARTICLE block is the only thing that changes per issue.
+   Put your own post here (cover can be a file next to this page).
+   ===================================================================== */
+const ARTICLE = {
+  title: "Showcase 2026: Nobody Asks If They Can Build With AI Anymore",
+  dek: "Six 2026 trends, 40+ AI projects from a 26,000-builder community and the SPICE build-in-public method.",
+  teaser: "Six trends. 40+ reader projects. One build-in-public method.",
+  url: "https://karozieminski.substack.com/p/showcase-nobody-asks-build-with-ai-2026",
+  date: "11 Dec 2026",
+  readTime: "9 min read",
+  cover: "cover.jpg"
+};
+const PREVIOUSLY = [
+  { title: "How and Why to Build Your Design System With ChatGPT Work", date: "3 Dec", url: "https://karozieminski.substack.com/p/chatgpt-work-design-system" },
+  { title: "How to Build a Faceless YouTube Channel When You Have Zero Tolerance for Slop", date: "1 Dec", url: "https://karozieminski.substack.com/p/faceless-youtube-channel-case-study" },
+  { title: "What's in My Bookmarks? The Obscure and Iconic Design Websites That Make Me Want to Make Beautiful Things", date: "30 Nov", url: "https://karozieminski.substack.com/p/iconic-and-niche-design-inspiration-bookmarks" }
+];
+const NEWSLETTER = { name: "Product with Attitude", home: "https://karozieminski.substack.com", subscribe: "https://karozieminski.substack.com/subscribe" };
+/* ======================= end of the REMIX block ======================= */
+</script>
+<style>
+:root{color-scheme:dark;--bg:#151c18;--lime:#C5F03C;--ink:#151c18;--soft:#dce9da;--line:#3d4540}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:#fff;font:16px/1.55 "Open Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--lime)}a:hover{color:#fff}
+a:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.d{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:800}
+.m{font-family:"JetBrains Mono",ui-monospace,monospace}
+main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.tv{display:flex;flex-direction:column;align-items:center;text-decoration:none}
+.ant{position:relative;width:240px;height:84px}
+.ant i{position:absolute;left:117px;bottom:0;width:5px;background:var(--lime);border-radius:3px;transform-origin:bottom center}
+.ant i:nth-child(1){height:100px;transform:rotate(-28deg)}.ant i:nth-child(2){height:88px;transform:rotate(24deg)}
+.ant b{position:absolute;left:92px;bottom:-14px;width:56px;height:28px;background:var(--lime);border-radius:28px 28px 0 0}
+.body{width:100%;background:var(--lime);border-radius:clamp(26px,4vw,44px);padding:clamp(16px,2.6vw,30px);display:flex;gap:clamp(14px,2.2vw,26px);box-shadow:inset 0 -10px 0 rgba(21,28,24,.18);transition:transform .25s}
+.tv:hover .body{transform:rotate(-1deg) scale(1.01)}
+.screen{position:relative;flex:1;aspect-ratio:4/3.3;border-radius:clamp(22px,3vw,36px);overflow:hidden;border:6px solid var(--ink);background:#fff}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(21,28,24,.10) 0 2px,transparent 2px 4px);pointer-events:none}
+.live{position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--lime);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.low{position:absolute;left:0;right:0;bottom:0}
+.low span{display:inline-block;background:var(--lime);color:var(--ink);font-size:12px;font-weight:700;padding:5px 14px}
+.low p{margin:0;background:var(--ink);color:#fff;padding:12px 16px 14px;font-size:clamp(17px,2.2vw,26px);line-height:1.15}
+.ctl{width:clamp(56px,8vw,92px);display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2vw,22px);padding-top:6px;color:var(--ink)}
+.ctl .d{font-size:clamp(18px,2.4vw,26px)}
+.knob{width:78%;aspect-ratio:1;border-radius:50%;background:var(--ink);position:relative}
+.knob::after{content:"";position:absolute;left:calc(50% - 2px);top:12%;width:4px;height:38%;background:var(--lime);border-radius:2px;transform-origin:bottom center;transform:rotate(var(--r))}
+.grille{width:78%;flex:1;min-height:60px;border-radius:8px;background:repeating-linear-gradient(0deg,var(--ink) 0 3px,transparent 3px 8px)}
+@media(max-width:480px){.ctl{display:none}}
+.feet{display:flex;justify-content:space-between;width:60%}
+.feet i{width:40px;height:20px;background:var(--lime);border-radius:0 0 10px 10px}
+.guide{display:flex;flex-direction:column;gap:18px}
+.chan{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:13px;line-height:1.45}
+.chan img{width:52px;height:52px;border-radius:50%;background:var(--lime)}
+.chan b{color:var(--lime)}
+h1{margin:0;font-size:clamp(32px,4vw,44px);line-height:1.05;letter-spacing:-.02em}
+.dek{margin:0;font-size:17px;color:var(--soft);max-width:60ch}
+.cta{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;background:var(--lime);color:var(--ink);border-radius:99px;font-size:18px;text-decoration:none}
+.cta:hover{background:#fff;color:var(--ink)}
+.prev{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:12px}
+.prev h2{margin:0;font-size:13px;font-weight:700;color:var(--soft)}
+.prev a{display:flex;gap:12px;text-decoration:none;color:#fff;min-height:44px}
+.prev a:hover .t{text-decoration:underline}
+.prev a .m{font-size:12px;color:var(--lime);width:52px;flex:none;padding-top:2px}
+.prev .t{font-size:15px;line-height:1.3}
+footer{background:var(--lime);color:var(--ink)}
+footer div{max-width:1240px;margin:0 auto;padding:12px clamp(20px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;font-size:13px}
+footer a{color:var(--ink);font-weight:700}
+footer .sub{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--ink);color:var(--lime);border-radius:99px;font-size:16px;text-decoration:none}
+footer .sub:hover{color:#fff}
+@media(prefers-reduced-motion:reduce){.live i{animation:none}.body{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <a class="tv" id="tv" href="#">
+    <div class="ant" aria-hidden="true"><i></i><i></i><b></b></div>
+    <div class="body">
+      <div class="screen">
+        <img id="cover" alt="Cover of the latest article">
+        <div class="scan"></div>
+        <div class="live m"><i></i>NEW ISSUE</div>
+        <div class="low"><span class="m" id="stamp"></span><p class="d" id="teaser"></p></div>
+      </div>
+      <div class="ctl" aria-hidden="true">
+        <div class="d">PwA</div>
+        <div class="knob" style="--r:35deg"></div>
+        <div class="knob" style="--r:-50deg"></div>
+        <div class="grille"></div>
+      </div>
+    </div>
+    <div class="feet" aria-hidden="true"><i></i><i></i></div>
+  </a>
+
+  <section class="guide">
+    <div class="chan m"><img src="girl.png" alt=""><span>Now broadcasting on<br><b id="nl"></b></span></div>
+    <h1 class="d" id="title"></h1>
+    <p class="dek" id="dek"></p>
+    <a class="cta d" id="cta" href="#">Tune in: read it
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="prev">
+      <h2 class="m">Earlier on PwA TV</h2>
+      <div id="prev" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="m">
+  <span>Template by <a id="credit" href="https://karozieminski.substack.com">Product with Attitude</a> · Remix it: swap the ARTICLE block at the top of the code for your own post</span>
+  <a class="sub d" id="sub" href="https://karozieminski.substack.com/subscribe">Subscribe free</a>
+</div></footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  $("tv").href = $("cta").href = ARTICLE.url;
+  $("cover").src = ARTICLE.cover;
+  $("stamp").textContent = ARTICLE.date + " · " + ARTICLE.readTime;
+  $("teaser").textContent = ARTICLE.teaser || ARTICLE.title;
+  $("title").textContent = ARTICLE.title;
+  $("dek").textContent = ARTICLE.dek;
+  $("nl").textContent = NEWSLETTER.name;
+  $("sub").href = NEWSLETTER.subscribe;
+  $("tv").setAttribute("aria-label", "Read: " + ARTICLE.title);
+  $("prev").innerHTML = PREVIOUSLY.map(p =>
+    `<a href="${esc(p.url)}"><span class="m">${esc(p.date)}</span><span class="t d">${esc(p.title)}</span></a>`).join("");
+  document.title = "Now on PwA TV: " + ARTICLE.title;
+}
+</script>
+</body>
+</html>
